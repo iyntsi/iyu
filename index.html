@@ -1,1 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>放課後ラブシミュ</title>
+<style>
+body {
+  font-family: sans-serif;
+  background: #ffeef5;
+  text-align: center;
+  padding: 20px;
+}
+#game {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 500px;
+  margin: auto;
+}
+button {
+  margin: 10px;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  background: #ff7aa2;
+  color: white;
+  cursor: pointer;
+}
+button:hover {
+  background: #ff4d7a;
+}
+</style>
+</head>
+<body>
 
+<div id="game">
+  <h2 id="day">1日目</h2>
+  <p id="text">放課後、どうする？</p>
+
+  <div id="choices">
+    <button onclick="action('study')">📚 勉強する</button>
+    <button onclick="action('club')">⚽ 部活に行く</button>
+    <button onclick="action('walk')">💕 誰かと帰る</button>
+  </div>
+
+  <p id="status"></p>
+</div>
+
+<script>
+let day = 1;
+let osana = 0; // 幼なじみ
+let cool = 0;  // クール
+
+function updateStatus() {
+  document.getElementById("status").innerHTML =
+    "幼なじみ❤️: " + osana + " / クール🖤: " + cool;
+}
+
+function action(type) {
+  if (type === "study") {
+    cool += 10;
+    showText("クールな子と勉強した！");
+  }
+  if (type === "club") {
+    osana += 10;
+    showText("幼なじみと部活で盛り上がった！");
+  }
+  if (type === "walk") {
+    osana += 5;
+    cool += 5;
+    showText("誰かと一緒に帰った！");
+  }
+
+  day++;
+  updateStatus();
+
+  if (day > 5) {
+    ending();
+  } else {
+    document.getElementById("day").innerText = day + "日目";
+  }
+}
+
+function showText(msg) {
+  document.getElementById("text").innerText = msg;
+}
+
+function ending() {
+  let result = "";
+
+  if (osana >= 30 && osana > cool) {
+    result = "💕 幼なじみエンド！告白成功！";
+  } else if (cool >= 30 && cool > osana) {
+    result = "🖤 クールエンド！実は両想い！";
+  } else {
+    result = "💔 誰とも結ばれなかった…";
+  }
+
+  document.getElementById("text").innerText = result;
+  document.getElementById("choices").innerHTML = "<button onclick='location.reload()'>もう一回</button>";
+}
+
+updateStatus();
+</script>
+
+</body>
+</html>
